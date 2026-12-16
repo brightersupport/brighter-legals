@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light only" />
+    <title>Brighter — Legal &amp; Account Center</title>
+    <link rel="stylesheet" href="./assets/styles.css?v=2" />
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="topbar">
+        <a class="brand-link" href="./index.html">
+          <span class="brand-badge">
+            <svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true">
+              <g stroke="#10B981" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 170 80 L 110 80 A 30 30 0 0 0 80 110 L 80 170" />
+                <path d="M 342 80 L 402 80 A 30 30 0 0 1 432 110 L 432 170" />
+                <path d="M 80 342 L 80 402 A 30 30 0 0 0 110 432 L 170 432" />
+                <path d="M 432 342 L 432 402 A 30 30 0 0 1 402 432 L 342 432" />
+                <circle cx="256" cy="256" r="44" />
+                <line x1="256" y1="140" x2="256" y2="182" />
+                <line x1="256" y1="330" x2="256" y2="372" />
+                <line x1="140" y1="256" x2="182" y2="256" />
+                <line x1="330" y1="256" x2="372" y2="256" />
+                <line x1="174" y1="174" x2="204" y2="204" />
+                <line x1="338" y1="174" x2="308" y2="204" />
+                <line x1="174" y1="338" x2="204" y2="308" />
+                <line x1="338" y1="338" x2="308" y2="308" />
+              </g>
+            </svg>
+          </span>
+          <span>BRIGHTER</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html" class="active">Home</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./delete-account.html">Delete Account</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <div class="hero-pill">Legal &amp; Account Portal</div>
+        <h1 class="hero-title">Brighter Legal &amp; Privacy Center</h1>
+        <p class="hero-sub">
+          Official legal documentation and self-service account deletion for the Brighter active learning application.
+        </p>
+
+        <div class="grid-cards">
+          <a class="link-card" href="./terms.html">
+            <div>
+              <span class="link-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <h2>Terms of Service</h2>
+              <p>Read the rules, offline storage notes, and terms governing your use of Brighter.</p>
+            </div>
+            <span class="link-card-cta">Read Terms &rarr;</span>
+          </a>
+
+          <a class="link-card" href="./privacy.html">
+            <div>
+              <span class="link-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </span>
+              <h2>Privacy Policy</h2>
+              <p>Learn what account data we collect, how it is used, and how your privacy is protected.</p>
+            </div>
+            <span class="link-card-cta">Read Policy &rarr;</span>
+          </a>
+
+          <a class="link-card link-card-danger" href="./delete-account.html">
+            <div>
+              <span class="link-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+              </span>
+              <h2>Delete Account</h2>
+              <p>Verify your identity with Google Sign-In and permanently delete your Brighter account.</p>
+            </div>
+            <span class="link-card-cta">Manage Account &rarr;</span>
+          </a>
+        </div>
+      </main>
+
+      <footer class="footer">
+        Need help? Contact <a id="support-link" href="mailto:brightersupport@gmail.com">brightersupport@gmail.com</a>
+      </footer>
+    </div>
+
+    <script src="./assets/legal-content.js?v=2"></script>
+    <script>
+      if (window.BRIGHTER_CONFIG && window.BRIGHTER_CONFIG.supportEmail) {
+        var el = document.getElementById('support-link');
+        el.textContent = window.BRIGHTER_CONFIG.supportEmail;
+        el.href = 'mailto:' + window.BRIGHTER_CONFIG.supportEmail;
+      }
+    </script>
+  </body>
+</html>	

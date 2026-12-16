@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light only" />
+    <title>Delete Account — Brighter</title>
+    <link rel="stylesheet" href="./assets/styles.css?v=2" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://accounts.google.com/gsi/client"></script>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="topbar">
+        <a class="brand-link" href="./index.html">
+          <span class="brand-badge">
+            <svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true">
+              <g stroke="#10B981" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 170 80 L 110 80 A 30 30 0 0 0 80 110 L 80 170" />
+                <path d="M 342 80 L 402 80 A 30 30 0 0 1 432 110 L 432 170" />
+                <path d="M 80 342 L 80 402 A 30 30 0 0 0 110 432 L 170 432" />
+                <path d="M 432 342 L 432 402 A 30 30 0 0 1 402 432 L 342 432" />
+                <circle cx="256" cy="256" r="44" />
+                <line x1="256" y1="140" x2="256" y2="182" />
+                <line x1="256" y1="330" x2="256" y2="372" />
+                <line x1="140" y1="256" x2="182" y2="256" />
+                <line x1="330" y1="256" x2="372" y2="256" />
+                <line x1="174" y1="174" x2="204" y2="204" />
+                <line x1="338" y1="174" x2="308" y2="204" />
+                <line x1="174" y1="338" x2="204" y2="308" />
+                <line x1="338" y1="338" x2="308" y2="308" />
+              </g>
+            </svg>
+          </span>
+          <span>BRIGHTER</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./delete-account.html" class="active">Delete Account</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <div class="hero-pill">Account Management</div>
+        <h1 class="hero-title">Delete Your Brighter Account</h1>
+        <p class="hero-sub">
+          Brighter uses Sign in with Google. To verify ownership of your account before permanent deletion, sign in with the Google account linked to your Brighter profile.
+        </p>
+
+        <div class="alert alert-warn">
+          <strong>What gets deleted:</strong>
+          Your Supabase authentication account and cloud profile record (Gmail address, user ID, and creation date) are deleted <strong>immediately</strong> with zero retention.
+          <br /><br />
+          <strong>Offline device data:</strong>
+          Questionnaires, flashcards, Pomodoro bundles, and statistics are stored locally on your device. Sign out inside the Brighter app (or uninstall the app) to erase local device data.
+        </div>
+
+        <section id="step-signin" class="step-box">
+          <h2>Step 1: Verify with Google Sign-In</h2>
+          <p style="margin: 0 0 12px; font-size: 14px; color: var(--text-secondary);">
+            Sign in using the Google account you want to permanently delete.
+          </p>
+          <div id="google-btn-slot" class="google-btn-wrap"></div>
+        </section>
+
+        <section id="step-confirm" class="step-box hidden">
+          <h2>Step 2: Confirm Permanent Deletion</h2>
+          <div class="verified-box">
+            Signed in as: <strong id="verified-email"></strong>
+          </div>
+          <p style="margin: 0 0 8px; font-size: 14px; color: var(--text-secondary);">
+            This action is irreversible. Your cloud profile and authentication credentials will be permanently deleted.
+          </p>
+
+          <label class="field-label" for="confirm-input">
+            Type <code>DELETE</code> to enable account deletion:
+          </label>
+          <input
+            id="confirm-input"
+            class="input"
+            type="text"
+            autocomplete="off"
+            placeholder="Type DELETE"
+          />
+
+          <div class="btn-row">
+            <button id="delete-btn" class="btn btn-danger" type="button" disabled>
+              Permanently Delete My Account
+            </button>
+            <button id="switch-account-btn" class="btn btn-ghost" type="button">
+              Use Different Account
+            </button>
+          </div>
+        </section>
+
+        <section id="step-done" class="alert alert-success hidden">
+          Your Brighter cloud account and authentication credentials have been permanently deleted. Remember to sign out or uninstall the Brighter app on your device to clear any locally stored study materials.
+        </section>
+
+        <div id="status-error" class="alert alert-error hidden"></div>
+      </main>
+
+      <footer class="footer">
+        Questions? Contact <a id="support-link" href="mailto:brightersupport@gmail.com">brightersupport@gmail.com</a>
+      </footer>
+    </div>
+
+    <script src="./assets/legal-content.js?v=2"></script>
+    <script>
+      (function () {
+        var cfg = window.BRIGHTER_CONFIG || {};
+        var stepSignin = document.getElementById('step-signin');
+        var stepConfirm = document.getElementById('step-confirm');
+        var stepDone = document.getElementById('step-done');
+        var verifiedEmailEl = document.getElementById('verified-email');
+        var confirmInput = document.getElementById('confirm-input');
+        var deleteBtn = document.getElementById('delete-btn');
+        var switchBtn = document.getElementById('switch-account-btn');
+        var errorEl = document.getElementById('status-error');
+        var googleSlot = document.getElementById('google-btn-slot');
+
+        if (cfg.supportEmail) {
+          var supportEl = document.getElementById('support-link');
+          supportEl.textContent = cfg.supportEmail;
+          supportEl.href = 'mailto:' + cfg.supportEmail;
+        }
+
+        function showError(msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+        }
+
+        function clearError() {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+
+        function showConfirmStep(email) {
+          clearError();
+          verifiedEmailEl.textContent = email || 'Verified Google Account';
+          confirmInput.value = '';
+          deleteBtn.disabled = true;
+          stepSignin.classList.add('hidden');
+          stepDone.classList.add('hidden');
+          stepConfirm.classList.remove('hidden');
+        }
+
+        function showSignInStep() {
+          clearError();
+          confirmInput.value = '';
+          deleteBtn.disabled = true;
+          stepConfirm.classList.add('hidden');
+          stepDone.classList.add('hidden');
+          stepSignin.classList.remove('hidden');
+        }
+
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+          showError('Unable to load authentication library. Please refresh and check your internet connection.');
+          return;
+        }
+
+        var sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+          },
+        });
+
+        confirmInput.addEventListener('input', function () {
+          deleteBtn.disabled = confirmInput.value.trim() !== 'DELETE';
+        });
+
+        async function handleGoogleCredential(response) {
+          clearError();
+          if (!response || !response.credential) {
+            showError('Failed to retrieve Google verification token.');
+            return;
+          }
+
+          try {
+            var res = await sb.auth.signInWithIdToken({
+              provider: 'google',
+              token: response.credential,
+            });
+
+            if (res.error) {
+              throw res.error;
+            }
+
+            var user = res.data && res.data.user;
+            if (!user) {
+              throw new Error('Authentication succeeded, but no user record was returned.');
+            }
+
+            showConfirmStep(user.email);
+          } catch (err) {
+            showError((err && err.message) || 'Google verification failed. Please try again.');
+          }
+        }
+
+        deleteBtn.addEventListener('click', async function () {
+          if (confirmInput.value.trim() !== 'DELETE') return;
+          clearError();
+          deleteBtn.disabled = true;
+          switchBtn.disabled = true;
+          deleteBtn.textContent = 'Deleting account...';
+
+          try {
+            var rpcRes = await sb.rpc('delete_my_account');
+            if (rpcRes.error) {
+              throw rpcRes.error;
+            }
+
+            try {
+              await sb.auth.signOut();
+            } catch (_) {}
+
+            if (window.google && google.accounts && google.accounts.id) {
+              google.accounts.id.disableAutoSelect();
+            }
+
+            stepConfirm.classList.add('hidden');
+            stepSignin.classList.add('hidden');
+            stepDone.classList.remove('hidden');
+          } catch (err) {
+            showError(
+              (err && err.message) ||
+                'Account deletion failed. Make sure the delete_my_account RPC is configured in Supabase.'
+            );
+            deleteBtn.disabled = confirmInput.value.trim() !== 'DELETE';
+            switchBtn.disabled = false;
+            deleteBtn.textContent = 'Permanently Delete My Account';
+          }
+        });
+
+        switchBtn.addEventListener('click', async function () {
+          try {
+            await sb.auth.signOut();
+          } catch (_) {}
+          if (window.google && google.accounts && google.accounts.id) {
+            google.accounts.id.disableAutoSelect();
+          }
+          showSignInStep();
+        });
+
+        function initGoogleButton() {
+          if (!window.google || !google.accounts || !google.accounts.id) {
+            showError('Google Sign-In failed to load. Please disable ad blockers or check your connection.');
+            return;
+          }
+          var slotWidth = googleSlot.clientWidth || 280;
+          var btnWidth = Math.min(280, Math.max(220, slotWidth));
+
+          google.accounts.id.initialize({
+            client_id: cfg.googleWebClientId,
+            callback: handleGoogleCredential,
+          });
+          google.accounts.id.renderButton(googleSlot, {
+            theme: 'outline',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'rectangular',
+            width: btnWidth,
+          });
+        }
+
+        initGoogleButton();
+      })();
+    </script>
+  </body>
+</html>
